@@ -7,3 +7,35 @@ java version "11.0.23" 2024-04-16 LTS
 Java(TM) SE Runtime Environment 18.9 (build 11.0.23+7-LTS-222)
 Java HotSpot(TM) 64-Bit Server VM 18.9 (build 11.0.23+7-LTS-222, mixed mode)
 
+2.2 安装MYSQL
+wget https://repo.mysql.com//mysql84-community-release-el9-1.noarch.rpm
+sudo yum localinstall mysql84-community-release-el9-1.noarch.rpm
+yum repolist all | grep mysql
+sudo yum-config-manager --disable mysql-8.4-lts-community
+sudo yum-config-manager --enable  mysql80-community
+sudo yum install mysql-community-server
+
+systemctl enable mysqld
+service mysqld start
+sudo grep 'temporary password' /var/log/mysqld.log
+
+2.2 创建James数据库
+james
+创建user，grant 权限
+
+2.3 下载James 3.8.1
+
+pwd
+/home/app
+james-server-spring-app-3.8.1-app.zip
+unzip james-server-spring-app-3.8.1-app.zip
+
+vim /james path/conf/james-database.properties
+
+database.driverClassName=com.mysql.jdbc.Driver
+database.url=jdbc:mysql://localhost:3306/james?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+database.username=james
+database.password=xxxx
+
+
+
