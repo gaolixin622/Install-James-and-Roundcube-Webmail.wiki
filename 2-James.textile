@@ -23,19 +23,40 @@ sudo grep 'temporary password' /var/log/mysqld.log
 james
 创建user，grant 权限
 
-2.3 下载James 3.8.1
-
-pwd
-/home/app
+2.3 James 3.8.1
 james-server-spring-app-3.8.1-app.zip
 unzip james-server-spring-app-3.8.1-app.zip
 
-vim /james path/conf/james-database.properties
+2.4 配置 James 数据库
+vim /your james path/conf/james-database.properties
 
 database.driverClassName=com.mysql.jdbc.Driver
 database.url=jdbc:mysql://localhost:3306/james?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
 database.username=james
 database.password=xxxx
+
+下载 jdbc驱动
+mysql-connector-j-8.0.33.jar
+mv mysql-connector-j-8.0.33.jar /your james path/lib/
+
+2.6 在阿里云制作ssl证书
+下载nginx版本证书
+xxx.key
+xxx.pem
+
+2.6 配置smtp
+vim /your james path/conf/james-database.properties
+
+<smtpservers>
+    <smtpserver enabled="true">
+        <jmxName>smtpserver465</jmxName>
+        <bind>0.0.0.0:465</bind>
+            <privateKey>file://conf/key/xxx.key</privateKey>
+            <certificates>file://conf/key/xxx.pem</certificates>
+    </smtpserver>
+</smtpservers>
+
+
 
 
 
